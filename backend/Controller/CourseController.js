@@ -452,6 +452,21 @@ const reorderCourses = async (req, res) => {
   }
 };
 
+const getCourseBySlug = async (req, res) => {
+  try {
+    const course = await Course.findOne({ staticUrl: req.params.slug })
+      .populate("category")
+      .populate("subCategory")
+      .populate("subsubCategory");
+    if (!course) {
+      return res.status(404).json({ message: "Course not found" });
+    }
+    res.status(200).json(course);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   Querysave,
   CourseSave,
@@ -461,6 +476,7 @@ module.exports = {
   QueryDelete,
   getProductById,
   getCourseById,
+  getCourseBySlug,
   getCoursesByCategory,
   editDisplay,
   editDataSave,

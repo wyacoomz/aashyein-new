@@ -13,52 +13,19 @@ import { useDispatch, useSelector } from "react-redux";
 import { getBlogSEOById } from "../../Redux/features/blogSeo/blogSeoThunk";
 import SEO from "../../common/Seo";
 
-export const BlogDetails = ({ courseId }) => {
-  const navigate = useNavigate();
-  const { id } = useParams();
-  const { state } = useLocation();
+export const BlogDetails = () => {
+  const { slug } = useParams();
   const [product, setProduct] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const { routesData, loading: routesLoading } = useSelector(
-    (state) => state.routes
-  );
-
-  const blogRoute = routesData.find((route) => route.element === "BlogDetails");
-
-  const { currentSEO } = useSelector((state) => state.blogSeo);
-  // console.log(currentSEO, "SBSBSBSBSB");
-
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (product && product?.seo) {
-      dispatch(getBlogSEOById(product.seo));
-    }
-  }, [product]);
-
-
-  useEffect(() => {
-    if (courseId) {
-      axios
-        .get(`/blog/display/${courseId}`)
-        .then((res) => {
-          setProduct(res.data);
-        })
-        .catch((err) => {
-          setError("Failed to load course details");
-          console.error(err);
-        });
-    }
-  }, [courseId]);
-
   useEffect(() => {
     const fetchProduct = async () => {
+      if (!slug) return;
       try {
         setLoading(true);
         const res = await axios.get(
-          `https://backend.aashayeinjudiciary.com/blog/${state.blogId}`
+          `https://backend.aashayeinjudiciary.com/api/blog/slug/${slug}`
         );
         setProduct(res.data);
       } catch (err) {
@@ -69,31 +36,7 @@ export const BlogDetails = ({ courseId }) => {
       }
     };
     fetchProduct();
-  }, [id]);
-
-  // ! url
-  useEffect(() => {
-    if (product) {
-      // Set tab title
-      document.title = product.title || "Your Default Title";
-
-      if (product.blogUrl) {
-        const slug = product.blogUrl
-          .toLowerCase()
-          .replace(/"/g, "")
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)+/g, "");
-
-        const newUrl = `/blog-details/${product.staticUrl}`;
-
-        const currentPath = window.location.pathname;
-
-        if (!currentPath.includes(product.staticUrl)) {
-          window.history.replaceState(null, "", newUrl);
-        }
-      }
-    }
-  }, [product]);
+  }, [slug]);
 
   function cleanCKEditorHtml(html) {
     return html
@@ -134,10 +77,10 @@ export const BlogDetails = ({ courseId }) => {
   return (
     <Layout header={9} footer={1}>
       <SEO
-        title={currentSEO?.title}
-        description={currentSEO?.description}
-        keywords={currentSEO?.keywords}
-        canonical={currentSEO?.canonical}
+        title={product?.metaTitle}
+        description={product?.metaDescription}
+        keywords={product?.metaKeywords}
+        canonical={product?.metaCanonical}
       />
       {/* <MarqueeStrike /> */}
       <BlogContainer>

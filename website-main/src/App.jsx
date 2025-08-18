@@ -174,17 +174,11 @@ function App() {
           // Gets the component for the current route, or a fallback Error component.
           const Page = componentMap[route.element] || Error;
 
-          // Finds the SEO data for the current page.
-          const seoForPage =
-            seoData.find((seo) => seo.path === route.path) || {};
-
           // Wraps the page component with SEO metadata.
           const PageWithSEO = () => (
             <>
               <SEO
-                title={seoForPage.title || DEFAULT_SEO_TITLE}
-                description={seoForPage.description}
-                keywords={seoForPage.keywords}
+                title={DEFAULT_SEO_TITLE}
                 canonical={`${CANONICAL_BASE_URL}${route.path}`}
               />
               <Page />

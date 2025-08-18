@@ -35,6 +35,7 @@ route.get("/filter", async (req, res) => {
 });
 
 route.get("/editdisplay", CourseController.editDisplay);
+route.get("/slug/:slug", CourseController.getCourseBySlug);
 route.get("/:id", CourseController.getProductById);
 route.get("/getdata/:id", CourseController.getsubcategory);
 

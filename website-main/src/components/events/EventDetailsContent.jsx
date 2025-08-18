@@ -10,20 +10,18 @@ import eventThumb1 from "../../assets/img/home_1/event_thumb_1.jpg";
 import eventThumb5 from "../../assets/img/home_1/event_thumb_5.jpg";
 
 export const EventDetailsContent = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
   const [event, setEvent] = useState(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const { state } = useLocation();
-
   useEffect(() => {
     const fetchEvent = async () => {
+      if (!id) return;
       try {
         setLoading(true);
         const res = await axios.get(
-          `https://backend.aashayeinjudiciary.com/event/${state}`
+          `https://backend.aashayeinjudiciary.com/api/event/${id}`
         );
         setEvent(res.data);
       } catch (err) {
@@ -34,25 +32,7 @@ export const EventDetailsContent = () => {
       }
     };
     fetchEvent();
-  }, [state]);
-
-  // ! url
-  useEffect(() => {
-    if (event && event.staticUrl) {
-      const slug = event.staticUrl
-        .toLowerCase()
-        .replace(/"/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)+/g, "");
-
-      const newUrl = `/event-details/${slug}`;
-      const currentPath = window.location.pathname;
-
-      if (!currentPath.includes(slug)) {
-        window.history.replaceState(null, "", newUrl);
-      }
-    }
-  }, [event]);
+  }, [id]);
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>{error}</div>;

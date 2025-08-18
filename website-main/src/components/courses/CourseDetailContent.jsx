@@ -12,9 +12,9 @@ import { CoursesAllGrid } from "./CoursesAllGrid";
 import CoursesnewSidebar from "../../pages/course/CoursesnewSidebar";
 import MpSidebar from "../../pages/course/MpSidebar";
 
-export const CourseDetailContent = ({ courseId }) => {
+export const CourseDetailContent = () => {
   const navigate = useNavigate();
-  const { id } = useParams();
+  const { slug } = useParams();
   const [product, setProduct] = useState({});
   const [error, setError] = useState(false);
   const [course, setCourse] = useState({});
@@ -23,15 +23,16 @@ export const CourseDetailContent = ({ courseId }) => {
   useTabs();
 
   const handleCourseClick = () => {
-    navigate(`/enroll/${courseId}`);
+    navigate(`/enroll/${product._id}`);
   };
 
   useEffect(() => {
     const fetchProduct = async () => {
+      if (!slug) return;
       try {
         setLoading(true);
         const res = await axios.get(
-          `https://backend.aashayeinjudiciary.com/api/course/${id}`
+          `https://backend.aashayeinjudiciary.com/api/course/slug/${slug}`
         );
         console.log(res.data);
         setProduct(res.data);
@@ -43,15 +44,15 @@ export const CourseDetailContent = ({ courseId }) => {
       }
     };
     fetchProduct();
-  }, [id]);
+  }, [slug]);
 
   return (
     <section>
       <SEO
-        title={product?.metaTitle}
-        description={product?.metaDescription}
-        keywords={product?.metaKeywords}
-        canonical={product?.metaCanonical}
+        title={product.metaTitle}
+        description={product.metaDescription}
+        keywords={product.metaKeywords}
+        canonical={product.metaCanonical}
       />
       <div className="td_height_140 td_height_lg_10" />
 

@@ -8,6 +8,7 @@ route.get("/display", CourseController.BlogDisplayAll);
 route.get("/editdisplay", CourseController.editDisplay);
 route.post("/editsave", CourseController.editDataSave);
 route.delete("/:id", CourseController.BlogDelete);
+route.get("/slug/:slug", CourseController.getProductBySlug);
 route.get("/:id", CourseController.getProductById);
 
 

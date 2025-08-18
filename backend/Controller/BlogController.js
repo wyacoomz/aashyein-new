@@ -124,6 +124,28 @@ const getProductById = async (req, res) => {
   }
 };
 
+const getProductBySlug = async (req, res) => {
+  try {
+    const product = await Banner.findOne({ staticUrl: req.params.slug })
+      .populate("BlogCategory")
+      .populate("seo");
+    if (!product) {
+      return res.status(404).json({ message: "Blog not found" });
+    }
+    // Manually merge SEO data into the main product object for convenience
+    const productWithSeo = product.toObject();
+    if (product.seo) {
+      productWithSeo.metaTitle = product.seo.title;
+      productWithSeo.metaDescription = product.seo.description;
+      productWithSeo.metaKeywords = product.seo.keywords;
+      productWithSeo.metaCanonical = product.seo.canonical;
+    }
+    res.status(200).json(productWithSeo);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 const editDisplay = async (req, res) => {
   try {
     const { id } = req.query;
@@ -290,4 +312,5 @@ module.exports = {
   getProductById,
   editDataSave,
   editDisplay,
+  getProductBySlug,
 };
