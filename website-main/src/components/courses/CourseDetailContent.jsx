@@ -47,12 +47,14 @@ export const CourseDetailContent = ({ courseId }) => {
 
   return (
     <section>
-      <SEO
-        title={product?.metaTitle}
-        description={product?.metaDescription}
-        keywords={product?.metaKeywords}
-        canonical={product?.metaCanonical}
-      />
+      {product && product.metaTitle && (
+        <SEO
+          title={product.metaTitle}
+          description={product.metaDescription}
+          keywords={product.metaKeywords}
+          canonical={product.metaCanonical}
+        />
+      )}
       <div className="td_height_140 td_height_lg_10" />
 
       <div className="container">
